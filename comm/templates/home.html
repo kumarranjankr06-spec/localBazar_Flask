@@ -1,0 +1,200 @@
+{% extends "base.html"%}
+
+{% block title%}
+Home Page
+{% endblock %}
+
+{% block content %}
+<style>
+
+    /* ================= HERO SECTION ================= */
+
+    .hero-section{
+
+        width:100%;
+        min-height:85vh;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #0f172a,
+            #111827
+        );
+
+        padding:2rem;
+    }
+
+    /* ================= HERO CONTENT ================= */
+
+    .hero-content{
+
+        max-width:900px;
+
+        text-align:center;
+    }
+
+    /* ================= MAIN HEADING ================= */
+
+    .hero-title{
+
+        font-size:4rem;
+
+        color:white;
+
+        font-weight:800;
+
+        line-height:1.2;
+
+        margin-bottom:1.5rem;
+    }
+
+    .hero-title span{
+
+        color:#38bdf8;
+    }
+
+    /* ================= SUBTEXT ================= */
+
+    .hero-text{
+
+        color:#cbd5e1;
+
+        font-size:1.2rem;
+
+        line-height:1.8;
+
+        margin-bottom:2.5rem;
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .hero-buttons{
+
+        display:flex;
+
+        justify-content:center;
+
+        gap:1rem;
+
+        flex-wrap:wrap;
+    }
+
+    .hero-btn{
+
+        padding:1rem 2rem;
+
+        border:none;
+
+        border-radius:12px;
+
+        font-size:1rem;
+
+        font-weight:bold;
+
+        cursor:pointer;
+
+        transition:0.3s ease;
+
+        text-decoration:none;
+    }
+
+    /* Primary Button */
+
+    .primary-btn{
+
+        background:linear-gradient(
+            to right,
+            #0ea5e9,
+            #2563eb
+        );
+
+        color:white;
+    }
+
+    .primary-btn:hover{
+
+        transform:translateY(-4px);
+
+        box-shadow:
+        0px 10px 25px rgba(37,99,235,0.35);
+    }
+
+    /* Secondary Button */
+
+    .secondary-btn{
+
+        background:transparent;
+
+        border:1px solid #38bdf8;
+
+        color:#38bdf8;
+    }
+
+    .secondary-btn:hover{
+
+        background:#38bdf8;
+
+        color:white;
+
+        transform:translateY(-4px);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+        .hero-title{
+            font-size:2.5rem;
+        }
+
+        .hero-text{
+            font-size:1rem;
+        }
+    }
+
+</style>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1 class="hero-title">
+
+            Welcome to
+            <span>LocalBazar</span>
+
+        </h1>
+
+        <p class="hero-text">
+
+            Discover products from local sellers, explore unique collections,
+            and experience a smarter way of shopping.
+            LocalBazar connects communities with businesses through a modern,
+            fast, and interactive marketplace designed for the next generation
+            of commerce.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{url_for("products_page")}}" class="hero-btn primary-btn">
+                Start Shopping
+            </a>
+
+            <a href="{{url_for("add_product_page")}}" class="hero-btn secondary-btn">
+                Become a Seller
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+{%endblock%}

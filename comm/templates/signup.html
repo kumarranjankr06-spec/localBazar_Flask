@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  signup page
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background-color:#0f172a;
+        font-family:Arial, sans-serif;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+
+    .signup-container{
+        width:100%;
+        min-height:85vh;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    /* ================= FORM BOX ================= */
+
+    .signup-box{
+
+        width:400px;
+
+        background-color:#1e293b;
+
+        padding:2rem;
+
+        border-radius:16px;
+
+        box-shadow:0px 0px 25px rgba(0,0,0,0.4);
+    }
+
+    .signup-box h1{
+        text-align:center;
+
+        color:white;
+
+        margin-bottom:2rem;
+
+        font-size:2rem;
+    }
+
+    /* ================= LABELS ================= */
+
+    .signup-box label{
+
+        display:block;
+
+        margin-bottom:0.5rem;
+        margin-top:1rem;
+
+        color:#cbd5e1;
+
+        font-size:0.95rem;
+    }
+
+    /* ================= INPUT FIELDS ================= */
+
+    .asd{
+
+        width:100%;
+
+        padding:0.9rem;
+
+        border:none;
+
+        border-radius:10px;
+
+        outline:none;
+
+        background-color:#334155;
+
+        color:white;
+
+        font-size:0.95rem;
+
+        margin-top:0.2rem;
+    }
+
+    .asd::placeholder{
+        color:#94a3b8;
+    }
+
+    .asd:focus{
+        border:1px solid #38bdf8;
+    }
+
+    /* ================= LOGIN TEXT ================= */
+
+    .login-text{
+
+        margin-top:1.5rem;
+
+        text-align:center;
+
+        color:#cbd5e1;
+    }
+
+    .login-text a{
+
+        color:#38bdf8;
+
+        text-decoration:none;
+
+        font-weight:bold;
+    }
+
+    .login-text a:hover{
+        text-decoration:underline;
+    }
+
+    /* ================= SUBMIT BUTTON ================= */
+
+    input[type="submit"]{
+
+        width:100%;
+
+        margin-top:1.5rem;
+
+        background-color:#38bdf8;
+
+        color:white;
+
+        font-weight:bold;
+
+        cursor:pointer;
+
+        transition:0.3s ease;
+    }
+
+    input[type="submit"]:hover{
+
+        background-color:#0ea5e9;
+
+        transform:translateY(-3px);
+
+        box-shadow:0px 5px 15px rgba(56,189,248,0.4);
+    }
+
+</style>
+
+<div class="signup-container">
+
+    <div class="signup-box">
+
+        <h1>Create Account</h1>
+
+        <form method='POST'>
+
+            {{ form.hidden_tag() }}
+
+            {{ form.username.label()}}
+            {{ form.username(class="asd" , placeholder="Enter your username here")}}
+
+            {{ form.email.label() }}
+            {{ form.email(class="asd",placeholder="Enter your email here")}}
+
+            {{ form.password.label()}}
+            {{ form.password(class="asd",placeholder="Enter your password here")}}
+
+            {{ form.password1.label() }}
+            {{ form.password1(class="asd",placeholder="Confirm your password")}}
+
+            {{ form.phone_no.label() }}
+            {{ form.phone_no(class="asd",placeholder="Enter your phone number")}}
+
+            <div class="login-text">
+                Already have an account ?
+                <a href="{{url_for('login_page')}}">Login</a>
+            </div>
+
+            {{ form.submit(class="asd")}}
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

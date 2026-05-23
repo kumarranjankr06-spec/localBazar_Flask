@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile Page
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .profile-wrapper{
+
+        width:100%;
+
+        min-height:100vh;
+
+        background:#101010;
+
+        padding:2rem;
+    }
+
+    /* ================= TOP PROFILE SECTION ================= */
+
+    .profile-top{
+
+        width:100%;
+
+        min-height:35vh;
+
+        background:#181818;
+
+        border-radius:24px;
+
+        padding:2rem;
+
+        display:flex;
+
+        align-items:center;
+
+        gap:3rem;
+
+        box-shadow:0 0 25px rgba(0,0,0,0.4);
+    }
+
+    /* ================= PROFILE IMAGE ================= */
+
+    .profile-image-section{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        justify-content:center;
+    }
+
+    .profile-image{
+
+        width:180px;
+        height:180px;
+
+        border-radius:50%;
+
+        object-fit:cover;
+
+        border:5px solid #3498db;
+
+        background:#252525;
+    }
+
+    .image-upload{
+
+        margin-top:1rem;
+        margin-left: 7rem;
+        color:white;
+    }
+
+    /* ================= USER INFO ================= */
+
+    .profile-info{
+
+        flex:1;
+
+        display:grid;
+
+        grid-template-columns:1fr 1fr;
+
+        gap:1.5rem;
+    }
+
+    .field{
+
+        display:flex;
+
+        flex-direction:column;
+    }
+
+    .field label{
+
+        color:#bdbdbd;
+
+        margin-bottom:0.5rem;
+
+        font-size:0.95rem;
+    }
+
+    .field input{
+
+        width:100%;
+
+        padding:1rem;
+
+        border:none;
+
+        border-radius:12px;
+
+        background:#252525;
+
+        color:white;
+
+        font-size:1rem;
+
+        outline:none;
+    }
+
+    .readonly{
+
+        color:#8f8f8f;
+
+        cursor:not-allowed;
+    }
+
+    .field input:focus{
+
+        border:1px solid #3498db;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .save-btn{
+
+        grid-column:span 2;
+
+        padding:1rem;
+
+        border:none;
+
+        border-radius:12px;
+
+        background:linear-gradient(135deg,#3498db,#8e44ad);
+
+        color:white;
+
+        font-size:1rem;
+
+        font-weight:bold;
+
+        cursor:pointer;
+
+        transition:0.3s;
+    }
+
+    .save-btn:hover{
+
+        transform:translateY(-2px);
+
+        opacity:0.92;
+    }
+
+    /* ================= ORDERS SECTION ================= */
+
+    .orders-section{
+
+        width:100%;
+
+        min-height:55vh;
+
+        background:#181818;
+
+        border-radius:24px;
+
+        margin-top:2rem;
+
+        padding:2rem;
+
+        box-shadow:0 0 25px rgba(0,0,0,0.4);
+    }
+
+    .orders-heading{
+
+        color:white;
+
+        font-size:2rem;
+
+        margin-bottom:1rem;
+    }
+
+    .orders-placeholder{
+
+        width:100%;
+
+        height:40vh;
+
+        border:2px dashed #333;
+
+        border-radius:20px;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        color:#777;
+
+        font-size:1.2rem;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media(max-width:900px){
+
+        .profile-top{
+
+            flex-direction:column;
+        }
+
+        .profile-info{
+
+            grid-template-columns:1fr;
+        }
+
+        .save-btn{
+            padding-top: 1rem;
+            grid-column:span 1;
+        }
+    }
+
+</style>
+<form method="POST" enctype="multipart/form-data">
+
+    <div class="profile-image-section">
+        {% if current_user.profile_photo %}
+        <img 
+            src="{{ url_for('static', filename=current_user.profile_photo if current_user.profile_photo != 'default.png' else 'product_photos/download.jpeg') }}"
+            class="profile-image"
+        >
+        {% else %}
+        <img 
+            src="../../download.jpeg"
+            class="profile-image"
+        >
+        {% endif %}
+        <input 
+            type="file"
+            name="profile_image"
+            class="image-upload"
+        >
+        <div style="height: 0.5rem;"></div>
+        <button type="submit" class="save-btn">
+            Upload Image
+        </button>
+
+    </div>
+
+</form>
+<div class="profile-wrapper">
+
+    <!-- ================= PROFILE TOP ================= -->
+
+    
+
+        <div class="profile-top">
+
+            <!-- PROFILE IMAGE -->
+            
+            
+
+            <!-- USER DETAILS -->
+
+            <div class="profile-info">
+
+                <div class="field">
+
+                    <label>Username</label>
+
+                    <input 
+                        type="text"
+                        value="{{current_user.username}}"
+                        readonly
+                        class="readonly"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>Email</label>
+
+                    <input 
+                        type="email"
+                        value="{{current_user.email}}"
+                        readonly
+                        class="readonly"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>Phone Number</label>
+
+                    <input 
+                        type="text"
+                        value="{{current_user.phone_no}}"
+                        readonly
+                        class="readonly"
+                    >
+
+                </div>
+
+                <form method="POST">
+                  <div class="field">
+                    <label>Old Password</label>
+                    <input 
+                        type="password"
+                        name="password_old"
+                        placeholder="Enter your old password"
+                    >
+                    <label style="height: 2rem; align-items:'center'; justify-content:'center'; ">New Password</label>
+                    <input 
+                        type="password"
+                        name="password"
+                        placeholder="Enter new password"
+                    >
+
+                </div>
+                <div style="height: 1rem;"></div>
+                <button type="submit" class="save-btn">
+                    Change Password
+                </button>
+                </form>
+                
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="orders-section">
+
+        <h1 class="orders-heading">
+            Your Orders
+        </h1>
+
+        <div class="orders-placeholder">
+
+            Purchased products will appear here
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends 'base.html'%}
+
+{% block title %}
+Add Products Page
+{% endblock %}
+
+{% block content %}
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#0f0f0f;
+        color:white;
+    }
+
+    .product-container{
+        width:100%;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px 20px;
+        background:linear-gradient(to bottom right,#111,#1a1a1a,#0d0d0d);
+    }
+
+    .product-card{
+        width:100%;
+        max-width:650px;
+        background:#181818;
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 0 25px rgba(0,0,0,0.5);
+        border:1px solid #2b2b2b;
+    }
+
+    .product-card h1{
+        text-align:center;
+        margin-bottom:35px;
+        font-size:35px;
+        color:#ffffff;
+        letter-spacing:1px;
+    }
+
+    .input-group{
+        margin-bottom:25px;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .input-group label{
+        margin-bottom:10px;
+        font-size:15px;
+        color:#bdbdbd;
+        font-weight:bold;
+    }
+
+    .asd{
+        width:100%;
+        padding:15px;
+        border:none;
+        outline:none;
+        border-radius:12px;
+        background:#242424;
+        color:white;
+        font-size:15px;
+        transition:0.3s;
+        border:1px solid transparent;
+    }
+
+    .asd:focus{
+        border:1px solid #00bfff;
+        box-shadow:0 0 10px rgba(0,191,255,0.3);
+    }
+
+    textarea.asd{
+        resize:none;
+        min-height:130px;
+    }
+
+    .image-upload{
+        margin-top:10px;
+        color:white;
+        background:#242424;
+        padding:12px;
+        border-radius:10px;
+        border:1px solid #333;
+        cursor:pointer;
+    }
+
+    .submit-btn{
+        width:100%;
+        padding:16px;
+        border:none;
+        border-radius:14px;
+        background:linear-gradient(135deg,#00bfff,#0077ff);
+        color:white;
+        font-size:17px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.3s;
+        margin-top:10px;
+    }
+
+    .submit-btn:hover{
+        transform:translateY(-3px);
+        box-shadow:0 10px 20px rgba(0,119,255,0.3);
+    }
+
+    .submit-btn:active{
+        transform:scale(0.98);
+    }
+
+    @media(max-width:700px){
+
+        .product-card{
+            padding:25px;
+        }
+
+        .product-card h1{
+            font-size:28px;
+        }
+    }
+</style>
+
+<div class="product-container">
+
+    <div class="product-card">
+
+        <h1>🛒 Add New Product</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {{ form.hidden_tag() }}
+
+            <div class="input-group">
+                {{ form.name.label }}
+                {{ form.name(class="asd", placeholder="Enter the product name here") }}
+            </div>
+
+            <div class="input-group">
+                {{ form.price.label }}
+                {{ form.price(class="asd", placeholder="Enter the price of the product here") }}
+            </div>
+
+            <div class="input-group">
+                {{ form.description.label }}
+                {{ form.description(class="asd", placeholder="Description of the product") }}
+            </div>
+
+            <div class="input-group">
+                {{ form.photo.label }}
+                {{ form.photo(class="asd") }}
+            </div>
+
+            {{ form.submit(class="submit-btn") }}
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

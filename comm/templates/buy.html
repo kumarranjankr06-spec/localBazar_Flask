@@ -1,0 +1,520 @@
+{% extends "base.html" %}
+
+{% block title %}
+Buying Page
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background-color: #0f1115;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .product-container{
+        width: 90%;
+        max-width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        gap: 50px;
+        background-color: #171b22;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0px 0px 25px rgba(0,0,0,0.5);
+    }
+
+    .image-section{
+        flex: 1;
+    }
+
+    .image-section img{
+        width: 100%;
+        border-radius: 20px;
+        object-fit: cover;
+        background-color: #222831;
+    }
+
+    .details-section{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .product-title{
+        font-size: 42px;
+        margin-bottom: 15px;
+        color: white;
+    }
+
+    .product-description{
+        color: #b8bcc5;
+        line-height: 1.8;
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .product-price{
+        font-size: 38px;
+        color: #00e676;
+        margin-bottom: 30px;
+        font-weight: bold;
+    }
+
+    .button-group{
+        display: flex;
+        gap: 20px;
+    }
+
+    .buy-btn,
+    .cart-btn{
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .buy-btn{
+        background: linear-gradient(135deg,#00c853,#00e676);
+        color: black;
+    }
+
+    .buy-btn:hover{
+        transform: scale(1.05);
+        box-shadow: 0px 0px 15px #00e676;
+    }
+
+    .cart-btn{
+        background-color: #232a34;
+        color: white;
+        border: 1px solid #3b4452;
+    }
+
+    .cart-btn:hover{
+        background-color: #313a46;
+        transform: scale(1.05);
+    }
+
+    .extra-info{
+        margin-top: 30px;
+        color: #8b949e;
+        font-size: 15px;
+    }
+
+    /* ================= POPUP ================= */
+
+    .popup-overlay{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.75);
+
+        display: none;
+
+        justify-content: center;
+        align-items: center;
+
+        z-index: 1000;
+    }
+
+    .popup-box{
+        width: 420px;
+        background-color: #1c222b;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0px 0px 25px rgba(0,0,0,0.6);
+        animation: popupAnimation 0.3s ease;
+    }
+
+    @keyframes popupAnimation{
+
+        from{
+            transform: scale(0.7);
+            opacity: 0;
+        }
+
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .popup-box h2{
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .popup-box p{
+        color: #b8bcc5;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .quantity-section,
+    .payment-section{
+        margin-bottom: 25px;
+    }
+
+    .quantity-section h3,
+    .payment-section h3{
+        margin-bottom: 10px;
+        font-size: 17px;
+    }
+
+    .quantity-box{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .quantity-btn{
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 10px;
+        background-color: #313a46;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .quantity-btn:hover{
+        background-color: #00d26a;
+        color: black;
+    }
+
+    #quantity{
+        width: 70px;
+        height: 40px;
+        text-align: center;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background-color: #222831;
+        color: white;
+    }
+
+    .payment-select{
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background-color: #222831;
+        color: white;
+        font-size: 15px;
+    }
+
+    .total-price{
+        font-size: 24px;
+        color: #00e676;
+        margin-bottom: 25px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .popup-buttons{
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .confirm-btn,
+    .cancel-btn{
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .confirm-btn{
+        background-color: #00d26a;
+        color: black;
+    }
+
+    .confirm-btn:hover{
+        transform: scale(1.05);
+    }
+
+    .cancel-btn{
+        background-color: #313a46;
+        color: white;
+    }
+
+    .cancel-btn:hover{
+        transform: scale(1.05);
+    }
+
+    @media(max-width:900px){
+
+        .product-container{
+            flex-direction: column;
+        }
+
+        .product-title{
+            font-size: 32px;
+        }
+
+        .product-price{
+            font-size: 30px;
+        }
+
+        .popup-box{
+            width: 90%;
+        }
+    }
+
+</style>
+
+<div class="product-container">
+
+    <div class="image-section">
+
+        <img src="{{ url_for('static', filename=product.photo) }}" alt="">
+
+    </div>
+
+    <div class="details-section">
+
+        <h1 class="product-title">
+            {{ product.name }}
+        </h1>
+
+        <p class="product-description">
+            {{ product.description }}
+        </p>
+
+        <div class="product-price">
+            ₹{{ product.price }}
+        </div>
+
+        <div class="button-group">
+
+            <button
+                class="buy-btn"
+                onclick="openPopup()">
+
+                Buy Now
+
+            </button>
+
+            <button class="cart-btn">
+
+                Add To Cart
+
+            </button>
+
+        </div>
+
+        <div class="extra-info">
+
+            🚚 Fast Delivery <br><br>
+
+            🔒 Secure Payment <br><br>
+
+            ↩️ 7 Days Return Policy
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+
+<div class="popup-overlay" id="popup">
+
+    <div class="popup-box">
+
+        <h2>
+            Confirm Purchase
+        </h2>
+
+        <p>
+            You are purchasing
+            <strong>{{ product.name }}</strong>
+        </p>
+
+        <form method="POST">
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-section">
+
+                <h3>
+                    Quantity
+                </h3>
+
+                <div class="quantity-box">
+
+                    <button
+                        type="button"
+                        class="quantity-btn"
+                        onclick="decreaseQuantity()">
+
+                        −
+
+                    </button>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        id="quantity"
+                        value="1"
+                        min="1"
+                        readonly>
+
+                    <button
+                        type="button"
+                        class="quantity-btn"
+                        onclick="increaseQuantity()">
+
+                        +
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PAYMENT METHOD -->
+
+            <div class="payment-section">
+
+                <h3>
+                    Payment Method
+                </h3>
+
+                <select
+                    name="payment_method"
+                    class="payment-select">
+
+                    <option value="Cash On Delivery">
+                        Cash On Delivery
+                    </option>
+
+                    <option value="UPI">
+                        UPI
+                    </option>
+
+                    <option value="Debit Card">
+                        Debit Card
+                    </option>
+
+                    <option value="Credit Card">
+                        Credit Card
+                    </option>
+
+                    <option value="Net Banking">
+                        Net Banking
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- TOTAL PRICE -->
+
+            <div class="total-price">
+
+                Total :
+                ₹<span id="totalPrice">
+                    {{ product.price }}
+                </span>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="popup-buttons">
+
+                <button
+                    type="submit"
+                    class="confirm-btn"
+                    name="confirm_order"
+                    value="yes">
+
+                    Confirm Order
+
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closePopup()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    function openPopup(){
+
+        document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup(){
+
+        document.getElementById("popup").style.display = "none";
+    }
+
+    let quantityInput =
+        document.getElementById("quantity");
+
+    let productPrice =
+        {{ product.price }};
+
+    function increaseQuantity(){
+
+        quantityInput.value++;
+
+        updatePrice();
+    }
+
+    function decreaseQuantity(){
+
+        if(quantityInput.value > 1){
+
+            quantityInput.value--;
+
+            updatePrice();
+        }
+    }
+
+    function updatePrice(){
+
+        let quantity =
+            quantityInput.value;
+
+        let total =
+            quantity * productPrice;
+
+        document.getElementById(
+            "totalPrice"
+        ).innerHTML = total;
+    }
+
+</script>
+
+{% endblock %}

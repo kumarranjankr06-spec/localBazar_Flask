@@ -1,0 +1,244 @@
+{% extends "base.html"%}
+
+{% block title %}
+  Login page
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        background:#020617;
+        font-family:Arial, sans-serif;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+
+    .login-container{
+
+        width:100%;
+        min-height:90vh;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        padding:2rem;
+    }
+
+    /* ================= LOGIN CARD ================= */
+
+    .login-card{
+
+        width:400px;
+
+        background:#111827;
+
+        padding:2.5rem;
+
+        border-radius:20px;
+
+        border:1px solid rgba(255,255,255,0.05);
+
+        box-shadow:
+        0px 0px 25px rgba(0,0,0,0.4);
+    }
+
+    /* ================= TITLE ================= */
+
+    .login-title{
+
+        text-align:center;
+
+        color:white;
+
+        font-size:2.2rem;
+
+        font-weight:bold;
+
+        margin-bottom:2rem;
+    }
+
+    /* ================= FORM GROUP ================= */
+
+    .form-group{
+        margin-bottom:1.5rem;
+    }
+
+    /* ================= LABEL ================= */
+
+    .form-group label{
+
+        display:block;
+
+        margin-bottom:0.6rem;
+
+        color:#d1d5db;
+
+        font-size:0.95rem;
+
+        font-weight:600;
+    }
+
+    /* ================= INPUT FIELD ================= */
+
+    .asd{
+
+        width:100%;
+
+        padding:0.95rem 1rem;
+
+        background:#1f2937;
+
+        border:1px solid transparent;
+
+        border-radius:12px;
+
+        color:white;
+
+        font-size:0.95rem;
+
+        outline:none;
+
+        transition:0.3s ease;
+    }
+
+    .asd::placeholder{
+        color:#9ca3af;
+    }
+
+    .asd:focus{
+
+        border:1px solid #38bdf8;
+
+        box-shadow:
+        0px 0px 10px rgba(56,189,248,0.3);
+    }
+
+    /* ================= LOGIN BUTTON ================= */
+
+    input[type="submit"]{
+
+        width:100%;
+
+        margin-top:1rem;
+
+        background:linear-gradient(
+            to right,
+            #0ea5e9,
+            #2563eb
+        );
+
+        border:none;
+
+        color:white;
+
+        font-weight:bold;
+
+        cursor:pointer;
+
+        transition:0.3s ease;
+
+        padding:1rem;
+
+        border-radius:12px;
+
+        font-size:1rem;
+    }
+
+    input[type="submit"]:hover{
+
+        transform:translateY(-3px);
+
+        box-shadow:
+        0px 10px 20px rgba(37,99,235,0.35);
+    }
+
+    /* ================= SIGNUP LINK ================= */
+
+    .signup-link{
+
+        text-align:center;
+
+        margin-top:1.5rem;
+
+        color:#cbd5e1;
+
+        font-size:0.95rem;
+    }
+
+    .signup-link a{
+
+        color:#38bdf8;
+
+        text-decoration:none;
+
+        font-weight:bold;
+    }
+
+    .signup-link a:hover{
+        text-decoration:underline;
+    }
+
+</style>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1 class="login-title">
+            Welcome Back
+        </h1>
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+
+                {{ form.username.label() }}
+
+                {{ form.username(
+                    class="asd",
+                    placeholder="Enter your username here"
+                )}}
+
+            </div>
+
+            <div class="form-group">
+
+                {{ form.password.label()}}
+
+                {{ form.password(
+                    class="asd",
+                    placeholder="Enter your password here"
+                )}}
+
+            </div>
+
+            {{ form.submit(class="submit-btn") }}
+
+        </form>
+
+        <div class="signup-link">
+
+            Don't have an account ?
+
+            <a href="{{ url_for('signup_page') }}">
+                Signup
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
